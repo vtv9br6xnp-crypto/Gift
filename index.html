@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadeau pour Maman | Hayat Mesrar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ffafbd; --gold: #d4af37; --soft-white: #fffafa; }
+        body { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%); color: #4a4a4a; display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+
+        /* واجهة الدخول الأنيقة */
+        #auth-screen { text-align: center; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); padding: 40px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); width: 320px; border: 2px solid var(--soft-white); transition: 0.8s; }
+        .gift-icon { font-size: 50px; color: #ff6b6b; margin-bottom: 20px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+        
+        h2 { font-family: 'Great Vibes', cursive; font-size: 32px; color: #ff6b6b; margin: 0; }
+        p { font-size: 13px; margin: 15px 0; color: #777; }
+        
+        input { width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 25px; border: 1px solid #ddd; text-align: center; font-size: 18px; outline: none; background: white; }
+        .btn-open { background: linear-gradient(to right, #ff6b6b, #ff8e8e); color: white; border: none; padding: 12px 30px; border-radius: 25px; cursor: pointer; font-weight: bold; width: 100%; box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3); }
+
+        /* واجهة الهدية */
+        #gift-screen { display: none; text-align: center; width: 90%; max-width: 500px; animation: fadeIn 1.5s ease-in; }
+        .message-card { background: rgba(255, 255, 255, 0.95); padding: 40px 25px; border-radius: 40px; border: 2px solid var(--gold); box-shadow: 0 20px 50px rgba(0,0,0,0.1); position: relative; overflow: hidden; }
+        
+        .maman-name { font-family: 'Great Vibes', cursive; font-size: 45px; color: #d4af37; margin: 10px 0; }
+        .main-text { font-size: 18px; line-height: 1.8; color: #555; margin: 20px 0; }
+        .signature { font-weight: 600; color: #ff6b6b; font-size: 16px; margin-top: 30px; border-top: 1px inset #eee; padding-top: 15px; }
+
+        /* ورود متساقطة */
+        .flower { position: absolute; color: #ff8e8e; opacity: 0.6; font-size: 20px; animation: fall 5s linear infinite; top: -10%; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        @keyframes fadeIn { from {opacity: 0; transform: scale(0.9);} to {opacity: 1; transform: scale(1);} }
+        .error { border-color: #ff6b6b !important; animation: shake 0.4s; }
+        @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-5px);} 75% {transform: translateX(5px);} }
+    </style>
+</head>
+<body>
+
+    <!-- واجهة القفل -->
+    <div id="auth-screen">
+        <div class="gift-icon"><i class="fas fa-gift"></i></div>
+        <h2>Pour Maman</h2>
+        <p>Un petit secret t'attend... <br>Entrez le code pour l'ouvrir</p>
+        <input type="password" id="giftCode" placeholder="Code (2026)">
+        <button class="btn-open" onclick="openGift()">Ouvrir mon cadeau</button>
+    </div>
+
+    <!-- واجهة الهدية -->
+    <div id="gift-screen">
+        <div class="message-card" id="flower-container">
+            <i class="fas fa-heart" style="color: #ff6b6b; font-size: 30px;"></i>
+            <h1 class="maman-name">Hayat Mesrar</h1>
+            
+            <div class="main-text">
+                À la femme la plus incroyable au monde, <br>
+                <b>Bonne Fête de la Femme</b>. <br><br>
+                Merci d'être une mère exceptionnelle et inspirante. <br>
+                Que ta journée soit aussi belle que ton cœur.
+            </div>
+
+            <div class="signature">
+                Avec tout mon amour, <br>
+                <span style="font-size: 20px;">Adam</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            const code = document.getElementById('giftCode');
+            if (code.value === "2026") {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('gift-screen').style.display = 'block';
+                createFlowers();
+            } else {
+                code.classList.add('error');
+                setTimeout(() => { code.classList.remove('error'); code.value = ''; }, 400);
+            }
+        }
+
+        function createFlowers() {
+            const container = document.body;
+            for (let i = 0; i < 30; i++) {
+                const flower = document.createElement('i');
+                flower.className = 'fas fa-heart flower';
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                flower.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                container.appendChild(flower);
+            }
+        }
+    </script>
+</body>
+</html>
